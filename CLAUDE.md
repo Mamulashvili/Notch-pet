@@ -28,6 +28,7 @@ After any change, use the `check-app` skill. To add an animal or coat, use `add-
 - `panel` is 760 x 220 points. A bigger layout needs a bigger `canvas` in `App.swift`.
 - After Nap the panel must stay closed until the pointer leaves (`waitForExit`).
 - `svgPath` understands only absolute M, L, C and Z, with spaces between numbers. Paths are cached by string, so do not build strings that change each frame.
+- Eye movement lives in `Gaze`, not `PetModel`, and the settings window is freed when closed. Otherwise the settings window redraws 20 times a second, even closed, and leaks memory (the 1.0 bug).
 - Watch CPU: about 5% of a core while peeking. Keep frame rates in `PetView` low and publish model changes only when a value changes.
 - Respect Reduce Motion, and give every icon an accessibility label.
 - Keep `UserDefaults` keys and enum raw values stable, or people lose their settings.
@@ -52,4 +53,4 @@ Open at login, and avoiding overlap with app menus.
 
 ## Release status
 
-1.0 (build 1): notarized DMG on GitHub as `v1.0`; App Store version submitted 2026-12-25. Both `release.sh` modes work with the real certificates. The next App Store upload needs a higher BUILD. TestFlight also needs `NotchFriend.provisionprofile`, which has not been made.
+1.0 (build 1): GitHub `v1.0`; App Store version submitted 2026-12-25. 1.0.1 (build 2): fixes the settings window memory leak, GitHub `v1.0.1`; send it to the App Store after 1.0 is approved. The defaults in `build.sh` and `release.sh` hold the current version. Both `release.sh` modes work with the real certificates. The next App Store upload needs a higher BUILD. TestFlight also needs `NotchFriend.provisionprofile`, which has not been made.

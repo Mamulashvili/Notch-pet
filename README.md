@@ -4,7 +4,7 @@ A cat or dog that lives around the MacBook notch. Free. Needs macOS 14 or later.
 
 ## Install
 
-1. Download `NotchFriend-1.0.dmg` from the [latest release](https://github.com/Mamulashvili/Notch-pet/releases/latest).
+1. Download the `.dmg` file from the [latest release](https://github.com/Mamulashvili/Notch-pet/releases/latest).
 2. Open it and drag NotchFriend to Applications.
 3. Open NotchFriend. The pet appears at the notch, with a menu bar icon for its settings.
 

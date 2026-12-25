@@ -11,7 +11,7 @@ final class NotchHost: NSHostingView<NotchView> {
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
 }
 
-final class AppDelegate: NSObject, NSApplicationDelegate {
+final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     let model: PetModel
     let store: UserDefaults
     var pointer: () -> CGPoint = { NSEvent.mouseLocation }   // replaced by --check
@@ -87,7 +87,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             let petX = l.open ? shape.minX + 74 : model.place == .below ? f.midX : shape.minX + l.petX + l.petArea / 2
             let dx = mouse.x - petX, dy = (f.maxY - 24) - mouse.y, d = max(1, hypot(dx, dy)), k = min(1, d / 90)
             let look = CGPoint(x: (dx / d * k * 5).rounded() / 5, y: (dy / d * k * 5).rounded() / 5)
-            if look != model.look { model.look = look }
+            if look != model.gaze.point { model.gaze.point = look }
         }
     }
 
@@ -115,12 +115,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @objc private func togglePet(_ item: NSMenuItem) {
         if panel.isVisible { panel.orderOut(nil); item.title = "Show Pet" } else { panel.orderFrontRegardless(); item.title = "Hide Pet" }
     }
-    @objc private func showSettings() {
+    /// A closed window that is kept would go on redrawing out of sight.
+    func windowWillClose(_ n: Notification) {
+        guard let w = n.object as? NSWindow, w === settings else { return }
+        settings = nil
+        DispatchQueue.main.async { w.contentViewController = nil }   // after AppKit has finished closing it
+    }
+    @objc func showSettings() {
         if settings == nil {
             let c = NSHostingController(rootView: SettingsView(model: model)); c.sizingOptions = [.preferredContentSize]
             let w = NSWindow(contentViewController: c)
             w.title = "NotchFriend Settings"; w.styleMask = [.titled, .closable]; w.isReleasedWhenClosed = false; w.center()
-            settings = w
+            w.delegate = self; settings = w
         }
         NSApp.activate(ignoringOtherApps: true); settings!.makeKeyAndOrderFront(nil)
     }

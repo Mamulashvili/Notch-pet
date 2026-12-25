@@ -61,6 +61,16 @@ import AppKit
             m.refreshPose(Date().addingTimeInterval(200), idle: 0); expect(m.pose == .walk, "goes for a walk by itself")
             await wait(0.6); shot(app.panel.contentView!, "walk.png")
             m.place = .below; await wait(0.4); if let v = app.settings?.contentView { shot(v, "settings-below.png") }
+            m.activity = .peek
+            var redraws = 0
+            let watch = m.objectWillChange.sink { redraws += 1 }
+            let before = m.gaze.point; mouse = CGPoint(x: f.midX + 300, y: f.midY - 300); await wait(0.3)
+            expect(m.gaze.point != before && redraws == 0, "eyes follow the pointer without redrawing everything")
+            watch.cancel()
+            let closed = { [weak c = app.settings?.contentViewController] in c }
+            app.settings?.performClose(nil); await wait(1)
+            expect(app.settings == nil && closed() == nil, "closing settings frees the window")
+            app.showSettings(); await wait(0.3); expect(app.settings?.isVisible == true, "settings open again")
             store.removePersistentDomain(forName: suite)
             print(failures == 0 ? "All checks passed" : "\(failures) failed"); exit(failures == 0 ? 0 : 1)
         }

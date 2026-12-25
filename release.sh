@@ -1,14 +1,14 @@
 #!/bin/bash
 # Makes the versions for other people, in dist/.
-#   VERSION=1.0 BUILD=1 ./release.sh github     signed and notarized DMG
-#   VERSION=1.0 BUILD=1 ./release.sh appstore   signed package to upload with Apple's Transporter app
+#   VERSION=1.0.1 BUILD=2 ./release.sh github     signed and notarized DMG
+#   VERSION=1.0.1 BUILD=2 ./release.sh appstore   signed package to upload with Apple's Transporter app
 #   ./release.sh test                           unsigned DMG, to try the packaging only
 # Uploads nothing except the DMG that "github" sends to Apple's notary service.
 set -euo pipefail
 cd "$(dirname "$0")"
 TEAM="Q63G74WNR3"          # personal team; never sign with another one
 PROFILE="notchfriend"      # saved with: xcrun notarytool store-credentials notchfriend
-export VERSION="${VERSION:-1.0}" BUILD="${BUILD:-1}"
+export VERSION="${VERSION:-1.0.1}" BUILD="${BUILD:-2}"
 MODE="${1:-}"
 APP="NotchFriend.app"
 WORK="$(mktemp -d)"

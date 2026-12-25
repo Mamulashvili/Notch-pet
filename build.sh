@@ -5,8 +5,8 @@
 # VERSION and BUILD can be set in the environment. release.sh makes the versions for other people.
 set -euo pipefail
 cd "$(dirname "$0")"
-VERSION="${VERSION:-1.0}"
-BUILD="${BUILD:-1}"
+VERSION="${VERSION:-1.0.1}"
+BUILD="${BUILD:-2}"
 ARGS=(-c release)
 if [ "${1:-}" = "--universal" ]; then ARGS+=(--arch arm64 --arch x86_64); fi
 swift build "${ARGS[@]}"

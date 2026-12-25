@@ -1,5 +1,12 @@
 import SwiftUI
 
+/// Redraws only its content when the eyes move.
+struct Following<Content: View>: View {
+    @ObservedObject var gaze: Gaze
+    @ViewBuilder let content: (CGPoint) -> Content
+    var body: some View { content(gaze.point) }
+}
+
 struct NotchView: View {
     @ObservedObject var model: PetModel
     var still = false
@@ -25,8 +32,10 @@ struct NotchView: View {
     private func closed(_ l: NotchLayout) -> some View {
         ZStack(alignment: .topLeading) {
             Color.clear
-            PetView(kind: model.kind, coat: model.coat(model.kind), pose: model.pose, look: model.look,
-                    width: l.petWidth, area: l.petArea, walkStart: model.walkStart, still: still)
+            Following(gaze: model.gaze) { look in
+                PetView(kind: model.kind, coat: model.coat(model.kind), pose: model.pose, look: look,
+                        width: l.petWidth, area: l.petArea, walkStart: model.walkStart, still: still)
+            }
                 .padding(.bottom, model.pose == .peek ? 0 : model.place == .below ? 6 : 3)
                 .frame(width: model.place == .below ? l.width : l.petArea, height: l.height, alignment: .bottom)
                 .offset(x: l.petX)
@@ -40,8 +49,10 @@ struct NotchView: View {
 
     private func panel(_ l: NotchLayout) -> some View {
         HStack(alignment: .bottom, spacing: 14) {
-            PetView(kind: model.kind, coat: model.coat(model.kind), pose: model.pose == .sleep ? .sleep : .sit,
-                    look: model.look, width: 112, hopping: model.action == "Zoomies!", still: still)
+            Following(gaze: model.gaze) { look in
+                PetView(kind: model.kind, coat: model.coat(model.kind), pose: model.pose == .sleep ? .sleep : .sit,
+                        look: look, width: 112, hopping: model.action == "Zoomies!", still: still)
+            }
             VStack(alignment: .leading, spacing: 2) {
                 Text(model.name).font(.system(size: 18, weight: .bold)).lineLimit(1)
                 Text(model.moodText).font(.system(size: 13)).foregroundStyle(Color.hex(0xc9c4bf)).lineLimit(1)

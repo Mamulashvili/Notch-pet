@@ -16,6 +16,12 @@ struct NotchLayout: Equatable {
     var otherX: CGFloat = 0, hasOther = false, open = false
 }
 
+/// Where the eyes point. Changes up to 20 times a second, so it is kept out of PetModel:
+/// there it would redraw everything that shows the model, and leak memory in the settings window.
+final class Gaze: ObservableObject {
+    @Published var point: CGPoint = .zero
+}
+
 final class PetModel: ObservableObject {
     private let store: UserDefaults
     static let focusLength: TimeInterval = 25 * 60
@@ -30,7 +36,7 @@ final class PetModel: ObservableObject {
     @Published var other: OtherSide { didSet { store.set(other.rawValue, forKey: "other"); if other != .timer { focusEnd = nil; onBreak = false } } }
     @Published var size: PetSize { didSet { store.set(size.rawValue, forKey: "size") } }
     @Published var activity: Activity { didSet { store.set(activity.rawValue, forKey: "activity"); napUntil = nil; refreshPose() } }
-    @Published var eyesFollow: Bool { didSet { store.set(eyesFollow, forKey: "eyesFollow"); if !eyesFollow { look = .zero } } }
+    @Published var eyesFollow: Bool { didSet { store.set(eyesFollow, forKey: "eyesFollow"); if !eyesFollow { gaze.point = .zero } } }
     @Published var hoverOpens: Bool { didSet { store.set(hoverOpens, forKey: "hoverOpens") } }
     @Published private var lastFed: Date { didSet { store.set(lastFed, forKey: "lastFed") } }
 
@@ -39,7 +45,7 @@ final class PetModel: ObservableObject {
     @Published var walkStart = Date()
     @Published var isOpen = false { didSet { if !isOpen { action = nil } } }
     @Published var action: String?
-    @Published var look: CGPoint = .zero
+    let gaze = Gaze()
     @Published var focusEnd: Date?
     @Published var onBreak = false
     @Published var now = Date()
