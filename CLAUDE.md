@@ -48,4 +48,8 @@ The app differs on purpose: Activity (Auto, Peek, Walk, Sleep) replaces the mock
 
 ## Not done yet
 
-Open at login, avoiding overlap with app menus, and the first signed release (`release.sh github` and `appstore` have not run with real certificates yet).
+Open at login, and avoiding overlap with app menus.
+
+## Release status
+
+1.0 (build 1): notarized DMG on GitHub as `v1.0`; App Store version submitted 2026-12-25. Both `release.sh` modes work with the real certificates. The next App Store upload needs a higher BUILD. TestFlight also needs `NotchFriend.provisionprofile`, which has not been made.
