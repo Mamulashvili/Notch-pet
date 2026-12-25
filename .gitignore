@@ -1,4 +1,6 @@
 .build/
-Notch Pet.app/
+NotchFriend.app/
 .DS_Store
 .swiftpm/
+dist/
+*.provisionprofile

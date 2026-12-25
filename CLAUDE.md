@@ -1,25 +1,25 @@
-# Notch Pet
+# NotchFriend
 
 Native macOS 14+ app (Swift, SwiftUI + AppKit, no dependencies): an animated cat or dog around the MacBook notch.
-Built as a Swift package; `build.sh` wraps the binary into `Notch Pet.app`. There is no Xcode project file.
+Built as a Swift package; `build.sh` wraps the binary into `NotchFriend.app`. There is no Xcode project file.
 
 ## Commands
 
 - Build the app: `./build.sh`
-- Restart it: `pkill -x NotchPet; open "Notch Pet.app"`
-- Behaviour check (about 15 s, opens real windows, uses throwaway settings): `"Notch Pet.app/Contents/MacOS/NotchPet" --check <existing folder>`
-- Picture of every state: `"Notch Pet.app/Contents/MacOS/NotchPet" --render <folder>` writes `states.png` and `icon.png`
+- Restart it: `pkill -x NotchFriend; open "NotchFriend.app"`
+- Behaviour check (about 15 s, opens real windows, uses throwaway settings): `"NotchFriend.app/Contents/MacOS/NotchFriend" --check <existing folder>`
+- Pictures: the app is sandboxed and cannot save them, so use the plain binary. `.build/release/NotchFriend --render <folder>` writes `states.png` and `icon.png`
 
 After any change, use the `check-app` skill. To add an animal or coat, use `add-pet`.
 
-## Code map (`Sources/NotchPet`)
+## Code map (`Sources/NotchFriend`)
 
 - `PetModel.swift`: settings (UserDefaults), mood, focus timer, automatic activity, and `layout`, the only place that computes the shape's size and position.
 - `PetView.swift`: drawings and animation. Coordinates are a 120 x 100 box, shared with the mockup's SVG.
 - `NotchView.swift`: black shape, open panel, and the "Other side" content.
 - `SettingsView.swift`: settings window.
 - `App.swift`: the panel over the notch, 20 Hz pointer polling, menu bar icon, entry point.
-- `SelfCheck.swift`, `Snapshots.swift`: the `--check` and `--render` modes.
+- `SelfCheck.swift`, `Snapshots.swift`, `StoreShots.swift`: the `--check`, `--render` and `--store` modes.
 
 ## Rules that are easy to break
 
@@ -32,6 +32,15 @@ After any change, use the `check-app` skill. To add an animal or coat, use `add-
 - Respect Reduce Motion, and give every icon an accessibility label.
 - Keep `UserDefaults` keys and enum raw values stable, or people lose their settings.
 
+## Identity and release
+
+- Name NotchFriend, app ID `io.github.mamulashvili.notchfriend`. Never change the ID after the first release.
+- Free, for both a notarized GitHub download and the Mac App Store. Same name, ID and version in both.
+- Sandboxed through `NotchFriend.entitlements`. Add an entitlement only when a feature needs it.
+- `build.sh` signs ad hoc, for this Mac only. `release.sh github|appstore|test` makes the versions for other people in `dist/`, with VERSION and BUILD from the environment. It needs the personal team's certificates.
+- Store text is in `store/listing.md`, screenshots in `store/screenshots` (redraw with `.build/release/NotchFriend --store store/screenshots`), public pages in `docs/`. Keep the privacy page true when features change.
+- App Store Connect app 6852209658. Never upload, submit or publish without the owner's OK.
+
 ## Design
 
 Mockup (private to its owner): https://claude.ai/artifact/CLEZLryo7fJWjnTeHbdSPU
@@ -39,4 +48,4 @@ The app differs on purpose: Activity (Auto, Peek, Walk, Sleep) replaces the mock
 
 ## Not done yet
 
-Open at login, avoiding overlap with app menus, signing and notarizing for other people.
+Open at login, avoiding overlap with app menus, and the first signed release (`release.sh github` and `appstore` have not run with real certificates yet).

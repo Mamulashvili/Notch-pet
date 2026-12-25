@@ -94,17 +94,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     // MARK: Menus
     private func makeMenus() {
         status = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        status.button?.image = NSImage(systemSymbolName: "pawprint.fill", accessibilityDescription: "Notch Pet")
+        status.button?.image = NSImage(systemSymbolName: "pawprint.fill", accessibilityDescription: "NotchFriend")
         let m = NSMenu()
         m.addItem(withTitle: "Settings…", action: #selector(showSettings), keyEquivalent: ",").target = self
         m.addItem(withTitle: "Hide Pet", action: #selector(togglePet), keyEquivalent: "").target = self
         m.addItem(.separator())
-        m.addItem(withTitle: "Quit Notch Pet", action: #selector(NSApplication.terminate), keyEquivalent: "q")
+        m.addItem(withTitle: "Quit NotchFriend", action: #selector(NSApplication.terminate), keyEquivalent: "q")
         status.menu = m
         // Editing shortcuts for the name field.
         let main = NSMenu(), app = NSMenuItem(), edit = NSMenuItem()
         app.submenu = NSMenu(); edit.submenu = NSMenu(title: "Edit")
-        app.submenu!.addItem(withTitle: "Quit Notch Pet", action: #selector(NSApplication.terminate), keyEquivalent: "q")
+        app.submenu!.addItem(withTitle: "Quit NotchFriend", action: #selector(NSApplication.terminate), keyEquivalent: "q")
         edit.submenu!.addItem(withTitle: "Cut", action: #selector(NSText.cut), keyEquivalent: "x")
         edit.submenu!.addItem(withTitle: "Copy", action: #selector(NSText.copy), keyEquivalent: "c")
         edit.submenu!.addItem(withTitle: "Paste", action: #selector(NSText.paste), keyEquivalent: "v")
@@ -119,7 +119,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if settings == nil {
             let c = NSHostingController(rootView: SettingsView(model: model)); c.sizingOptions = [.preferredContentSize]
             let w = NSWindow(contentViewController: c)
-            w.title = "Notch Pet Settings"; w.styleMask = [.titled, .closable]; w.isReleasedWhenClosed = false; w.center()
+            w.title = "NotchFriend Settings"; w.styleMask = [.titled, .closable]; w.isReleasedWhenClosed = false; w.center()
             settings = w
         }
         NSApp.activate(ignoringOtherApps: true); settings!.makeKeyAndOrderFront(nil)
@@ -133,6 +133,7 @@ struct Main {
         let args = CommandLine.arguments
         if let i = args.firstIndex(of: "--render"), i + 1 < args.count { Snapshots.write(to: args[i + 1]); return }
         let app = NSApplication.shared
+        if let i = args.firstIndex(of: "--store"), i + 1 < args.count { app.setActivationPolicy(.accessory); StoreShots.start(saving: args[i + 1]); app.run(); return }
         if let i = args.firstIndex(of: "--check"), i + 1 < args.count { delegate = SelfCheck.start(saving: args[i + 1]) } else { delegate = AppDelegate() }
         app.delegate = delegate; app.setActivationPolicy(.accessory); app.run()
     }

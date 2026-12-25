@@ -1,6 +1,6 @@
 ---
 name: add-pet
-description: Add a new animal, coat colour, pose or toy to Notch Pet. Use when asked for another pet (rabbit, fox, hamster and so on) or a new look for an existing one.
+description: Add a new animal, coat colour, pose or toy to NotchFriend. Use when asked for another pet (rabbit, fox, hamster and so on) or a new look for an existing one.
 ---
 
 # Add a pet or coat

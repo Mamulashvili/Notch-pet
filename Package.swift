@@ -2,7 +2,7 @@
 import PackageDescription
 
 let package = Package(
-    name: "NotchPet",
+    name: "NotchFriend",
     platforms: [.macOS(.v14)],
-    targets: [.executableTarget(name: "NotchPet", path: "Sources/NotchPet")]
+    targets: [.executableTarget(name: "NotchFriend", path: "Sources/NotchFriend")]
 )

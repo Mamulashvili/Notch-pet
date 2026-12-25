@@ -1,14 +1,14 @@
 import AppKit
 import SwiftUI
 
-/// `NotchPet --render <folder>` draws the app icon and every state to PNG files, for the build script and visual checks.
+/// `NotchFriend --render <folder>` draws the app icon and every state to PNG files, for the build script and visual checks.
 @MainActor enum Snapshots {
     static func write(to folder: String) {
         let dir = URL(fileURLWithPath: folder)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         save(Icon(), dir.appendingPathComponent("icon.png"), scale: 1)
 
-        let suite = "NotchPet.render"
+        let suite = "NotchFriend.render"
         let store = UserDefaults(suiteName: suite)!
         store.removePersistentDomain(forName: suite)
         func model(_ k: PetKind, _ a: Activity, _ p: Place, _ o: OtherSide = .mood, _ s: PetSize = .medium, _ change: (PetModel) -> Void = { _ in }) -> PetModel {

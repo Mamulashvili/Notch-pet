@@ -1,9 +1,9 @@
 import AppKit
 
-/// `NotchPet --check <folder>` runs the real windows with a simulated pointer and throwaway settings, then quits.
+/// `NotchFriend --check <folder>` runs the real windows with a simulated pointer and throwaway settings, then quits.
 @MainActor enum SelfCheck {
     static func start(saving folder: String) -> AppDelegate {
-        let suite = "NotchPet.check", store = UserDefaults(suiteName: suite)!
+        let suite = "NotchFriend.check", store = UserDefaults(suiteName: suite)!
         store.removePersistentDomain(forName: suite)
         let app = AppDelegate(store: store)
         var mouse = CGPoint(x: -5000, y: -5000), failures = 0
@@ -24,6 +24,12 @@ import AppKit
         }
         Task { @MainActor in
             await wait(1.2)
+            let sandboxed = ProcessInfo.processInfo.environment["APP_SANDBOX_CONTAINER_ID"] != nil
+            print(sandboxed ? "sandboxed (pictures are not saved)" : "not sandboxed", Bundle.main.bundleIdentifier ?? "no bundle")
+            let idle = CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: CGEventType(rawValue: ~0)!)
+            expect(idle >= 0 && idle < 1_000_000, "can tell how long the Mac has been idle")
+            let real = NSEvent.mouseLocation
+            expect(NSScreen.screens.contains { $0.frame.insetBy(dx: -2, dy: -2).contains(real) }, "can read the real pointer position")
             let m = app.model, f = app.panel.frame, h = f.height
             print("notch", m.notch, "panel", f)
             expect(app.settings?.isVisible == true, "settings open on first launch")
