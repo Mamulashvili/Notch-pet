@@ -1,0 +1,17 @@
+---
+name: check-app
+description: Build, test and visually check Notch Pet. Use after any code change, or when asked to run, test, verify or screenshot the app.
+---
+
+# Check Notch Pet
+
+1. Build with `./build.sh`. Fix every error and new warning.
+2. Pick an existing scratch folder outside the project, called OUT below.
+3. Run `"Notch Pet.app/Contents/MacOS/NotchPet" --check OUT`. Every line must say `ok`, and the last must be `All checks passed`. It opens windows for about 15 seconds and never touches the user's settings.
+4. Run `"Notch Pet.app/Contents/MacOS/NotchPet" --render OUT` and look at `states.png`. Check for clipped pets, content behind the notch, and uneven sides.
+5. Look at `open.png` and `settings.png` from step 3. These captures have no window background, so white text on white in dark mode is not a bug.
+6. Restart the app: `pkill -x NotchPet; open "Notch Pet.app"`.
+7. If drawing or timing changed, measure CPU with Settings closed: `top -l 3 -s 2 -pid $(pgrep -x NotchPet) -stats cpu,mem | tail -1`. About 5% while peeking is normal.
+
+For new behaviour, add an `expect(...)` line to `SelfCheck.swift`. For a new look, add an entry to `all` in `Snapshots.swift`.
+Say plainly what was not checked: these steps do not show the app on the physical screen.

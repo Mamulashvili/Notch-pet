@@ -1,0 +1,4 @@
+.build/
+Notch Pet.app/
+.DS_Store
+.swiftpm/
