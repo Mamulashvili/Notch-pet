@@ -1,5 +1,7 @@
 # NotchFriend
 
+![A cat and a dog beside a MacBook notch, with the words: A cat or dog for your notch](docs/banner.png)
+
 A cat or dog that lives around the MacBook notch. Free. Needs macOS 14 or later.
 
 ## Install

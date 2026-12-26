@@ -4,3 +4,4 @@ NotchFriend.app/
 .swiftpm/
 dist/
 *.provisionprofile
+launch/

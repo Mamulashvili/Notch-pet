@@ -42,6 +42,13 @@ After any change, use the `check-app` skill. To add an animal or coat, use `add-
 - Store text is in `store/listing.md`, screenshots in `store/screenshots` (redraw with `.build/release/NotchFriend --store store/screenshots`), public pages in `docs/`. Keep the privacy page true when features change.
 - App Store Connect app 6852209658. Never upload, submit or publish without the owner's OK.
 
+## Marketing
+
+- `docs/index.html` is the public web page at https://mamulashvili.github.io/Notch-pet/ (GitHub Pages from `main`, folder `/docs`; a push updates it). Its download links name a version: update both on every release.
+- `docs/pet.js` is an SVG copy of the drawings in `PetView.swift`. Change them together.
+- `launch/` is git-ignored: posts, video script and pictures. Redraw the pictures and `docs/banner.png` with `launch/make-images.sh`.
+- Free channels only, no paid ads. Never post anything without the owner's OK.
+
 ## Design
 
 Mockup (private to its owner): https://claude.ai/artifact/CLEZLryo7fJWjnTeHbdSPU
@@ -53,4 +60,4 @@ Open at login, and avoiding overlap with app menus.
 
 ## Release status
 
-1.0 (build 1): GitHub `v1.0`; App Store version submitted 2026-12-25. 1.0.1 (build 2): fixes the settings window memory leak, GitHub `v1.0.1`; send it to the App Store after 1.0 is approved. The defaults in `build.sh` and `release.sh` hold the current version. Both `release.sh` modes work with the real certificates. The next App Store upload needs a higher BUILD. TestFlight also needs `NotchFriend.provisionprofile`, which has not been made.
+1.0 (build 1): GitHub `v1.0` only; its App Store submission was withdrawn. 1.0.1 (build 2): fixes the settings window memory leak, GitHub `v1.0.1`, submitted to the App Store 2026-12-26 as the first version there. The defaults in `build.sh` and `release.sh` hold the current version. Both `release.sh` modes work with the real certificates. The next App Store upload needs a higher BUILD. TestFlight also needs `NotchFriend.provisionprofile`, which has not been made.
